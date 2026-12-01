@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/parking-location")
 public class ParkingLocationController {
@@ -21,5 +23,20 @@ public class ParkingLocationController {
     {
         ParkingLocationResponse response = parkingLocationService.createParkingLocation(parkingLocationRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/get")
+    public ResponseEntity<List<ParkingLocationResponse>> getParkingLocation()
+    {
+        List<ParkingLocationResponse> response = parkingLocationService.receiveParkingLocation();
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @GetMapping("/{id}/get")
+    public ResponseEntity<ParkingLocationResponse> getParkingLocationById(@PathVariable Long id)
+    {
+        ParkingLocationResponse response = parkingLocationService.retrieveParkingLocationById(id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

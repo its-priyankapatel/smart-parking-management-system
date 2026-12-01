@@ -81,9 +81,30 @@ public class SecurityConfig {
                                 "/parking-session/create")
                         .hasRole("USER")
                         .requestMatchers(HttpMethod.PATCH,
-                                "/parking-session/*/exit")
+                                "/parking-session/*/exit",
+                                "/reservation/*/cancel",
+                                "/reservation/*/update")
                         .hasRole("USER")
-
+                        .requestMatchers(HttpMethod.GET,
+                                "/parking-location/get",
+                                "/parking-location/*/get",
+                                "/parking-floor/get",
+                                "/parking-floor/*/get",
+                                "/parking-floor/location/*/get",
+                                "/parking-slot/get",
+                                "/parking-slot/*/get",
+                                "/parking-slot/floor/*/get",
+                                "/parking-slot/available")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/reservation/get/my-reservation",
+                                "/reservation/*/get",
+                                "/reservation/get/history"
+                               )
+                        .hasRole("USER")
+                        .requestMatchers(HttpMethod.GET,
+                                "/reservation/get/public")
+                        .permitAll()
                         .anyRequest().authenticated()
                 )
 

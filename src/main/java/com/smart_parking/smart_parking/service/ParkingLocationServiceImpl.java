@@ -7,6 +7,8 @@ import com.smart_parking.smart_parking.entity.ParkingLocation;
 import com.smart_parking.smart_parking.repository.ParkingLocationRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ParkingLocationServiceImpl implements ParkingLocationService{
     private final ParkingLocationRepository parkingLocationRepository;
@@ -37,5 +39,24 @@ public class ParkingLocationServiceImpl implements ParkingLocationService{
         parkingLocation.setName(parkingLocationRequest.getName());
         parkingLocation.setLocation(parkingLocationRequest.getLocation());
         return parkingLocation;
+    }
+
+    @Override
+    public List<ParkingLocationResponse> receiveParkingLocation()
+    {
+     List<ParkingLocation> parkingLocations = parkingLocationRepository.findAll();
+     return parkingLocations.stream().map(location->new ParkingLocationResponse(
+             true,
+             "Parking location fetched successfully",
+             location
+     )).toList();
+    }
+
+    @Override
+    public ParkingLocationResponse retrieveParkingLocationById(Long parkingLocationId)
+    {
+        ParkingLocation parkingLocation = parkingLocationRepository.findById(parkingLocationId).orElseThrow(()->new IllegalArgumentException("Parking Location Not found"));
+        return new ParkingLocationResponse(true,"Parking Location fetched successfully",parkingLocation);
+
     }
 }
